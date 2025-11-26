@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora - IMC</title>
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#e6eef0;
+    font-family:serif;
+}
+.box{
+    background:#d6a028;
+    padding:20px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+.box h2{
+    margin:0 0 10px;
+    font-size:26px;
+}
+.line{
+    border-bottom:2px solid #000;
+    margin-bottom:15px;
+}
+label{
+    display:block;
+    margin:10px 0 3px;
+    text-align:left;
+    font-size:17px;
+    font-weight:bold;
+}
+input{
+    width:100%;
+    height:
+    32px;border:none;
+    border-radius:5px;
+    background:#eee;
+    padding:5px;
+}
+button{
+    width:100%;
+    background :#494949;
+    color:#fff;
+    border:none;
+    padding:10px;
+    border-radius:6px;
+    margin-top:15px;
+}
+#res{
+    background:#555;
+    color:#fff;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    font-style:italic;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Calculadora - IMC</h2>
+  <div class="line"></div>
+
+  <label>Nome:</label>
+  <input id="nome">
+
+  <label>Altura:</label>
+  <input id="altura">
+
+  <label>Peso:</label>
+  <input id="peso">
+
+  <button onclick="calc()">Calcular</button>
+
+  <div id="res">Preencha todos os campos!!!</div>
+</div>
+
+<script>
+function calc(){
+  let n=nome.value, h=parseFloat(altura.value.replace(',','.')), p=parseFloat(peso.value.replace(',','.'));
+  if(!n||!h||!p){res.textContent="Preencha todos os campos!!!";return;}
+  res.textContent=n+" - IMC: "+(p/(h*h)).toFixed(2);
+}
+</script>
+
+</body>
+</html>
